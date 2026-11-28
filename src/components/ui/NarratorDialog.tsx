@@ -6,6 +6,7 @@ import { INTRO_DIALOGUE } from '@/content/intro'
 import { NarratorConversation } from '@/components/ui/NarratorConversation'
 import { useSceneReady } from '@/components/ui/useSceneReady'
 import { useGameStore } from '@/store/game-store'
+import { useJourneyStore } from '@/store/journey-store'
 
 const CURTAIN_DELAY_MS = 2400
 
@@ -20,6 +21,7 @@ export function NarratorDialog() {
   const introSeen = useGameStore((state) => state.introSeen)
   const markIntroSeen = useGameStore((state) => state.markIntroSeen)
   const started = useGameStore((state) => state.started)
+  const helpOpen = useJourneyStore((state) => state.helpOpen)
   const { ready } = useSceneReady()
   const [curtainOpen, setCurtainOpen] = useState(false)
 
@@ -29,7 +31,7 @@ export function NarratorDialog() {
     return () => clearTimeout(timer)
   }, [ready, started])
 
-  const show = hydrated && !introSeen && curtainOpen
+  const show = hydrated && !introSeen && curtainOpen && !helpOpen
 
   return (
     <div className="pointer-events-none fixed inset-0 z-40">

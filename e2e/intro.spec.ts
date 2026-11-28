@@ -18,6 +18,9 @@ test(
 
     await page.goto('/')
     await page.getByRole('button', { name: 'Zagraj' }).click({ timeout: 90_000 })
+    const guide = page.getByRole('dialog', { name: 'Jak grać' })
+    await expect(guide.getByText('Zacznij od Zamościa')).toBeVisible()
+    await guide.getByRole('button', { name: 'Zamknij' }).click()
     const dialog = page.getByRole('dialog', { name: 'Szaro mówi' })
     await expect(dialog).toBeVisible({ timeout: 90_000 })
     await expect(dialog.getByText('Jestem Szaro')).toBeAttached()
