@@ -13,6 +13,7 @@ import { CloudCurtain } from '@/components/ui/CloudCurtain'
 import { ScrollRod } from '@/components/ui/ScrollRod'
 import { useSceneReady } from '@/components/ui/useSceneReady'
 import { useGameStore } from '@/store/game-store'
+import { useJourneyStore } from '@/store/journey-store'
 
 const OPEN_EASE = [0.65, 0, 0.25, 1] as const
 const OPEN_MS = 2200
@@ -103,6 +104,7 @@ export function LoadingScreen() {
   const introSeen = useGameStore((state) => state.introSeen)
   const started = useGameStore((state) => state.started)
   const start = useGameStore((state) => state.start)
+  const showHelp = useJourneyStore((state) => state.showHelp)
   const [opened, setOpened] = useState(false)
   const open = ready && (introSeen || started)
 
@@ -138,6 +140,7 @@ export function LoadingScreen() {
                   ? () => {
                       unlockAudio()
                       start()
+                      showHelp(true)
                     }
                   : undefined
               }

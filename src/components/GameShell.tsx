@@ -3,6 +3,7 @@
 import dynamic from 'next/dynamic'
 import { useEffect } from 'react'
 import { SceneErrorBoundary } from '@/components/scene/SceneErrorBoundary'
+import { HowToPlay } from '@/components/ui/HowToPlay'
 import { Hud } from '@/components/ui/Hud'
 import { LevelOverlay } from '@/components/ui/LevelOverlay'
 import { LoadingScreen } from '@/components/ui/LoadingScreen'
@@ -30,6 +31,7 @@ export function GameShell() {
       <Hud />
       <LevelOverlay />
       <Passport />
+      <HowToPlay />
       <NarratorDialog />
       <LoadingScreen />
     </main>

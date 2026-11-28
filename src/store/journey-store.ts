@@ -12,12 +12,14 @@ type JourneyState = {
   focus: Point | null
   phase: JourneyPhase
   passportOpen: boolean
+  helpOpen: boolean
   stages: Partial<Record<PlaceId, unknown>>
   visit: (placeId: PlaceId, focus: Point) => void
   play: () => void
   finish: () => void
   leave: () => void
   showPassport: (open: boolean) => void
+  showHelp: (open: boolean) => void
   saveStage: (placeId: PlaceId, stage: unknown) => void
 }
 
@@ -28,6 +30,7 @@ export const useJourneyStore = create<JourneyState>()(
       focus: null,
       phase: 'intro',
       passportOpen: false,
+      helpOpen: false,
       stages: {},
       visit: (placeId, focus) => set({ placeId, focus, phase: 'intro', passportOpen: false }),
       play: () => set({ phase: 'play' }),
@@ -39,6 +42,7 @@ export const useJourneyStore = create<JourneyState>()(
         }),
       leave: () => set({ placeId: null, focus: null, phase: 'intro' }),
       showPassport: (passportOpen) => set({ passportOpen }),
+      showHelp: (helpOpen) => set({ helpOpen }),
       saveStage: (placeId, stage) =>
         set((state) => ({ stages: { ...state.stages, [placeId]: stage } })),
     }),
