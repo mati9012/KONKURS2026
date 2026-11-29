@@ -49,7 +49,7 @@ export const PARK_PROLOGUE = lines.parse([
     id: 'park-devil',
     speaker: 'diabel',
     gesture: 'laugh',
-    text: 'Księżna Izabela zebrała tyle skarbów... Pochowam je po całym parku i nikt ich nie znajdzie, hehe.',
+    text: 'Izabela Czartoryska zebrała tyle skarbów... Pochowam je po całym parku i nikt ich nie znajdzie, hehe.',
   },
   {
     id: 'park-romantic',
