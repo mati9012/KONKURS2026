@@ -11,6 +11,7 @@ export function Hud() {
   )
   const showPassport = useJourneyStore((state) => state.showPassport)
   const showHelp = useJourneyStore((state) => state.showHelp)
+  const showSettings = useJourneyStore((state) => state.showSettings)
 
   return (
     <motion.header
@@ -30,6 +31,14 @@ export function Hud() {
         >
           <span className="sm:hidden">?</span>
           <span className="hidden sm:inline">Jak grać?</span>
+        </button>
+        <button
+          type="button"
+          className="pointer-events-auto min-w-9 rounded-full border-2 border-[#b8894f] bg-[#f6e7c8] px-2.5 py-1.5 font-display text-sm font-bold text-[#4a2f1a] shadow-[0_4px_12px_rgba(60,30,10,0.35)] hover:bg-[#fff1d6]"
+          aria-label="Ustawienia"
+          onClick={() => showSettings(true)}
+        >
+          ⚙
         </button>
         <button
           type="button"

@@ -9,6 +9,7 @@ import { LevelOverlay } from '@/components/ui/LevelOverlay'
 import { LoadingScreen } from '@/components/ui/LoadingScreen'
 import { NarratorDialog } from '@/components/ui/NarratorDialog'
 import { Passport } from '@/components/ui/Passport'
+import { Settings } from '@/components/ui/Settings'
 import { useGameStore } from '@/store/game-store'
 import { useJourneyStore } from '@/store/journey-store'
 
@@ -32,6 +33,7 @@ export function GameShell() {
       <LevelOverlay />
       <Passport />
       <HowToPlay />
+      <Settings />
       <NarratorDialog />
       <LoadingScreen />
     </main>

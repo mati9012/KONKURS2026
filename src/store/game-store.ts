@@ -80,7 +80,7 @@ export const useGameStore = create<GameState>()(
         set((state) => ({
           settings: { ...state.settings, [channel]: Math.min(1, Math.max(0, value)) },
         })),
-      reset: () => set(initialState),
+      reset: () => set({ stamps: {}, introSeen: false, started: true }),
     }),
     {
       name: 'czarcia-lapa-paszport',
