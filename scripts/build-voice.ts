@@ -35,6 +35,7 @@ const SPOKEN: Record<string, string> = {
   sitarstwa: 'śitarstwa',
   'Sita są?': 'Śita są?',
   sit: 'Sit',
+  'odcinku 363 kilometrów': 'odcinku trzystu sześćdziesięciu trzech kilometrów',
 }
 
 const PLOSIVE_FILTER =
