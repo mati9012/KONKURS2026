@@ -39,15 +39,15 @@ export const safeLocalStorage: StateStorage = {
   setItem: (name, value) => {
     try {
       localStorage.setItem(name, value)
-    } catch (error) {
-      console.warn('Nie udało się zapisać postępu gry', error)
+    } catch {
+      return
     }
   },
   removeItem: (name) => {
     try {
       localStorage.removeItem(name)
-    } catch (error) {
-      console.warn('Nie udało się usunąć zapisu gry', error)
+    } catch {
+      return
     }
   },
 }
