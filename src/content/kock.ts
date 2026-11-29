@@ -39,7 +39,7 @@ export const KOCK_ARRIVAL = lines.parse([
     id: 'kock-arrival',
     speaker: 'koziol',
     gesture: 'present',
-    text: 'Witajcie w Kocku. Miasto leży tam, gdzie Czarna wpada do Tyśmienicy. O, a co to za hałas w pałacu?',
+    text: 'Witajcie w Kocku. To rodzinne strony autora tej gry, który mieszka tuż obok. Miasto leży tam, gdzie Czarna wpada do Tyśmienicy. O, a co to za hałas w pałacu?',
     sources: [TOWN],
   },
 ])
