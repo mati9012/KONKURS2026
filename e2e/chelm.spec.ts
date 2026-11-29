@@ -89,6 +89,7 @@ test(
     }, OTHER_PLACES)
 
     await page.goto('/')
+    await page.getByRole('button', { name: 'Zagraj' }).click({ timeout: 90_000 })
     await expect(page.getByRole('status', { name: 'Ładowanie gry' })).toBeHidden({
       timeout: 90_000,
     })

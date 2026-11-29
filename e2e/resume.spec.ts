@@ -21,6 +21,7 @@ async function skipConversation(page: Page, text: string) {
 }
 
 async function waitForMap(page: Page) {
+  await page.getByRole('button', { name: 'Zagraj' }).click({ timeout: 90_000 })
   await expect(page.getByRole('status', { name: 'Ładowanie gry' })).toBeHidden({
     timeout: 90_000,
   })
