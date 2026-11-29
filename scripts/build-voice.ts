@@ -30,6 +30,8 @@ const DELIVERY: Record<string, string> = {
 const SPOKEN: Record<string, string> = {
   'W 1637 roku': 'W roku tysiąc sześćset trzydziestym siódmym',
   Kleeberg: 'Kleberg',
+  'cis Henrykowski': 'Cis Henrykowski',
+  'około 1300 lat': 'około tysiąca trzystu lat',
 }
 
 const PLOSIVE_FILTER =
