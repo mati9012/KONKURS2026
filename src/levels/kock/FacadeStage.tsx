@@ -23,6 +23,7 @@ import { palaceLayout } from '@/levels/kock/palace-layout'
 import type { SceneLayout } from '@/levels/kock/scene-layout'
 import { useCardDrag } from '@/levels/kock/useCardDrag'
 import { shuffled } from '@/lib/shuffle'
+import { playSound } from '@/lib/audio/sounds'
 
 const SHAKE_MS = 450
 
@@ -74,6 +75,7 @@ export function FacadeStage({ layout, round, playing, onRound }: FacadeStageProp
     if (!card || Number.isNaN(slot) || placed[slot]) return
     if (card.kind !== plan.column) {
       setShaking(card.id)
+      playSound('wrong')
       setHint(plan.wrong)
       return
     }
@@ -87,6 +89,7 @@ export function FacadeStage({ layout, round, playing, onRound }: FacadeStageProp
   function choosePlan(shape: PlanShape) {
     if (!playing || columnRound) return
     if (shape !== 'horseshoe') {
+      playSound('wrong')
       setHint(PLAN_ROUND.wrong)
       return
     }

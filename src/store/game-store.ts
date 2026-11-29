@@ -56,7 +56,7 @@ const initialState = {
   stamps: {},
   settings: {
     quality: 'high',
-    musicVolume: 0.6,
+    musicVolume: 0.4,
     sfxVolume: 0.8,
   },
   introSeen: false,

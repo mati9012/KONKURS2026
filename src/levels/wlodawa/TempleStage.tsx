@@ -20,6 +20,7 @@ import { RelicIcon } from '@/levels/wlodawa/art/RelicIcon'
 import { TempleArt } from '@/levels/wlodawa/art/TempleArt'
 import type { SceneLayout } from '@/levels/wlodawa/scene-layout'
 import { shuffled } from '@/lib/shuffle'
+import { playSound } from '@/lib/audio/sounds'
 
 const SHAKE_MS = 450
 const INK = '#2a1e16'
@@ -122,6 +123,7 @@ export function TempleStage({ layout, round, playing, onRound }: TempleStageProp
     if (!relic || placed.includes(relic.id) || !TEMPLE_IDS.includes(temple)) return
     if (relic.temple !== temple) {
       setShaking(relic.id)
+      playSound('wrong')
       setHint(TEMPLE_HINTS.wrong)
       return
     }

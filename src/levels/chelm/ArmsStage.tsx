@@ -15,6 +15,7 @@ import { CardTray } from '@/levels/kock/CardTray'
 import { DragGhost } from '@/levels/kock/DragGhost'
 import { useCardDrag } from '@/levels/kock/useCardDrag'
 import { shuffled } from '@/lib/shuffle'
+import { playSound } from '@/lib/audio/sounds'
 
 const SHAKE_MS = 450
 const FINISH_MS = 2200
@@ -95,6 +96,7 @@ export function ArmsStage({ layout, round, playing, onRound }: ArmsStageProps) {
     if (!part) return
     if (!part.slot || slotId(part.slot) !== target || placed.includes(part.slot)) {
       setShaking(card)
+      playSound('wrong')
       setHint(ARMS_HINTS.wrong)
       return
     }

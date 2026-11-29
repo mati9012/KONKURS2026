@@ -12,6 +12,7 @@ import { ExhibitIcon } from '@/levels/kock/art/ExhibitIcon'
 import type { SceneLayout } from '@/levels/kock/scene-layout'
 import { useCardDrag } from '@/levels/kock/useCardDrag'
 import { shuffled } from '@/lib/shuffle'
+import { playSound } from '@/lib/audio/sounds'
 
 const SHAKE_MS = 450
 const INK = '#2a1e16'
@@ -141,6 +142,7 @@ export function MemoryStage({ layout, round, playing, onRound }: MemoryStageProp
     if (!item || Number.isNaN(order) || placed[order]) return
     if (item.order !== order) {
       setShaking(item.id)
+      playSound('wrong')
       setHint(MEMORY_HINTS.wrong)
       return
     }

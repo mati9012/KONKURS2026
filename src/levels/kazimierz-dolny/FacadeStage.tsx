@@ -19,6 +19,7 @@ import { OrnamentIcon } from '@/levels/kazimierz-dolny/art/OrnamentIcon'
 import { RoosterArt } from '@/levels/kazimierz-dolny/art/RoosterArt'
 import type { SceneLayout } from '@/levels/kazimierz-dolny/scene-layout'
 import { shuffled } from '@/lib/shuffle'
+import { playSound } from '@/lib/audio/sounds'
 
 const SHAKE_MS = 450
 const INK = '#2a1e16'
@@ -232,6 +233,7 @@ export function FacadeStage({ layout, round, playing, onRound }: FacadeStageProp
     if (!target.startsWith('slot-')) return
     if (!fits(card, target)) {
       setShaking(card)
+      playSound('wrong')
       setHint(FACADE_HINTS.wrong)
       return
     }

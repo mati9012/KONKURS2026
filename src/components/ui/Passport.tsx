@@ -5,12 +5,17 @@ import { useEffect } from 'react'
 import { PAPER_GRAIN, PARCHMENT_FILL, PARCHMENT_SHADOW } from '@/components/ui/parchment'
 import { PlaceStamp } from '@/components/ui/PlaceStamp'
 import { PLACES } from '@/content/places'
+import { playSound } from '@/lib/audio/sounds'
 import { useGameStore } from '@/store/game-store'
 import { useJourneyStore } from '@/store/journey-store'
 
 function PassportBook({ onClose }: { onClose: () => void }) {
   const stamps = useGameStore((state) => state.stamps)
   const count = PLACES.filter((place) => stamps[place.id]).length
+
+  useEffect(() => {
+    playSound('parchment')
+  }, [])
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {

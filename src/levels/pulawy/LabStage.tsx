@@ -14,6 +14,7 @@ import type { CropKind } from '@/levels/pulawy/art/CropArt'
 import { FieldBackdrop } from '@/levels/pulawy/art/FieldBackdrop'
 import { ToolIcon } from '@/levels/pulawy/art/ToolIcon'
 import type { SceneLayout } from '@/levels/pulawy/scene-layout'
+import { playSound } from '@/lib/audio/sounds'
 
 const RIPE = 3
 const SHAKE_MS = 450
@@ -124,6 +125,7 @@ export function LabStage({ layout, round, playing, onRound }: LabStageProps) {
     }
     if (plot.need !== used) {
       setShaking(index)
+      playSound('wrong')
       setHint(LAB_HINTS.wrong)
       return
     }

@@ -11,6 +11,7 @@ import { FindItem } from '@/levels/roztocze/art/FindItem'
 import { ForestTree } from '@/levels/roztocze/art/ForestTree'
 import { RoztoczeIcon } from '@/levels/roztocze/art/RoztoczeIcon'
 import type { SceneLayout } from '@/levels/roztocze/scene-layout'
+import { playSound } from '@/lib/audio/sounds'
 
 const SOLVE_MS = 1300
 const SHAKE_MS = 450
@@ -73,6 +74,7 @@ export function ForestStage({ layout, playing, finale, onSolved }: ForestStagePr
     if (!playing || waiting) return
     if (tree !== find.tree) {
       setShaking(tree)
+      playSound('wrong')
       setHint(find.wrong)
       return
     }

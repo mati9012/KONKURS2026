@@ -10,6 +10,7 @@ import { ParkBackdrop } from '@/levels/pulawy/art/ParkBackdrop'
 import { ParkBuildingArt } from '@/levels/pulawy/art/ParkBuildingArt'
 import type { SceneLayout } from '@/levels/pulawy/scene-layout'
 import { shuffled } from '@/lib/shuffle'
+import { playSound } from '@/lib/audio/sounds'
 
 const REVEAL_MS = 1300
 const SHAKE_MS = 450
@@ -77,6 +78,7 @@ export function ParkStage({ layout, playing, onFound }: ParkStageProps) {
     if (!playing || revealing || found.includes(id)) return
     if (id !== target) {
       setShaking(id)
+      playSound('wrong')
       setHint(PARK_HINTS.wrong)
       return
     }

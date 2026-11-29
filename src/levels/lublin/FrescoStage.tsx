@@ -12,6 +12,7 @@ import { FrescoArt } from '@/levels/lublin/art/FrescoArt'
 import type { SceneLayout } from '@/levels/lublin/scene-layout'
 import { createRandom } from '@/lib/noise'
 import { shuffled } from '@/lib/shuffle'
+import { playSound } from '@/lib/audio/sounds'
 
 const SHAKE_MS = 450
 const SOOT_SCALE = 3
@@ -182,10 +183,12 @@ export function FrescoStage({ layout, round, playing, onRound }: FrescoStageProp
     if (!playing || !next || found.includes(id)) return
     if (id !== next.id) {
       setShaking(id)
+      playSound('wrong')
       setMessage(FRESCO_HINTS.wrong)
       return
     }
     setFound([...found, id])
+    playSound('correct')
     setMessage(next.fact)
   }
 

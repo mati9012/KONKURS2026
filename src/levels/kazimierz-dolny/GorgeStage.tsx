@@ -9,6 +9,7 @@ import { GorgeView, gorgeGeometry } from '@/levels/kazimierz-dolny/art/GorgeView
 import { RoosterArt } from '@/levels/kazimierz-dolny/art/RoosterArt'
 import type { SceneLayout } from '@/levels/kazimierz-dolny/scene-layout'
 import { shuffled } from '@/lib/shuffle'
+import { playSound } from '@/lib/audio/sounds'
 
 const WALK_MS = 900
 const SLIDE_MS = 1400
@@ -63,6 +64,7 @@ export function GorgeStage({ layout, leg, playing, onLeg }: GorgeStageProps) {
             ? { kind: 'arrived', answer: phase.answer }
             : { kind: 'slide', answer: phase.answer },
         )
+        playSound(correct ? 'correct' : 'wrong')
         setHint(correct ? fork.fact : GORGE_HINTS.wrong)
         return
       }

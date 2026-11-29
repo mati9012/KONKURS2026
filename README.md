@@ -17,7 +17,7 @@ W 1637 roku w lubelskim Trybunale Koronnym diabły miały wydać sprawiedliwszy 
 3. Po dziewięciu pieczęciach otworzą się Chełm i Lublin. Najpierw Chełm.
 4. W Lublinie czeka finałowa rozprawa z diabłem i zakończenie wyprawy.
 
-Każde miejsce ma od dwóch do trzech etapów z różnymi mechanikami: przeciąganie elementów, szukanie latarką, gry zręcznościowe, zagadki i quizy. Steruje się myszką albo dotykiem, a w grach zręcznościowych także spacją i strzałkami. Postęp zapisuje się w przeglądarce, więc można przerwać grę i wrócić później. Przycisk „Jak grać?” w górnym pasku przypomina zasady, a „⚙” otwiera ustawienia głośności i jakości grafiki oraz pozwala zacząć od nowa.
+Każde miejsce ma od dwóch do trzech etapów z różnymi mechanikami: przeciąganie elementów, szukanie latarką, gry zręcznościowe, zagadki i quizy. Steruje się myszką albo dotykiem, a w grach zręcznościowych także spacją i strzałkami. Postęp zapisuje się w przeglądarce, więc można przerwać grę i wrócić później. Przycisk „Jak grać?” w górnym pasku przypomina zasady, a „⚙” otwiera ustawienia głośności muzyki i efektów, jakości grafiki oraz pozwala zacząć od nowa.
 
 ## Uruchomienie
 
@@ -77,15 +77,16 @@ Rzeźba terenu, lasy i jeziora są przybliżone ręcznie na podstawie głównych
 
 ## Jak użyłem AI
 
-| Obszar                         | Narzędzie                | Zakres                                                                                                           |
-| ------------------------------ | ------------------------ | ---------------------------------------------------------------------------------------------------------------- |
-| Kod                            | Claude Code              | pisanie i przegląd kodu gry, skryptów Blendera i testów według mojej koncepcji, wyboru miejsc i mechanik         |
-| Modele 3D                      | Tripo (text-to-3D, v3.1) | zabytki, postacie, drzewa i zwierzęta wygenerowane z opisów, zoptymalizowane skryptem `pnpm models:optimize`     |
-| Animacje postaci               | Claude Code + Blender    | szkielety i animacje Szaro i diabła budowane skryptami `pnpm koziol:build` i `pnpm devil:build`                  |
-| Ilustracje i chmury            | Claude Code + Blender    | akwarelowe sceny poziomów rysowane w SVG z kodu, chmury renderowane skryptem `scripts/blender/render-clouds.py`  |
-| Głos Szaro i diabła            | ElevenLabs (Eleven v3)   | nagrania wszystkich kwestii z tekstu dialogów (`pnpm voice:build`), z filtrem ffmpeg łagodzącym głoski wybuchowe |
-| Kontrola nagrań                | ElevenLabs Scribe        | transkrypcja nagrań, żeby wyłapać zająknięcia i błędną wymowę                                                    |
-| Pomysły, dialogi i ciekawostki | Claude                   | pomoc w pisaniu dialogów i wyszukiwaniu źródeł; fakty sprawdzam u źródła, zanim trafią do gry                    |
+| Obszar                         | Narzędzie                                | Zakres                                                                                                           |
+| ------------------------------ | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Kod                            | Claude Code                              | pisanie i przegląd kodu gry, skryptów Blendera i testów według mojej koncepcji, wyboru miejsc i mechanik         |
+| Modele 3D                      | Tripo (text-to-3D, v3.1)                 | zabytki, postacie, drzewa i zwierzęta wygenerowane z opisów, zoptymalizowane skryptem `pnpm models:optimize`     |
+| Animacje postaci               | Claude Code + Blender                    | szkielety i animacje Szaro i diabła budowane skryptami `pnpm koziol:build` i `pnpm devil:build`                  |
+| Ilustracje i chmury            | Claude Code + Blender                    | akwarelowe sceny poziomów rysowane w SVG z kodu, chmury renderowane skryptem `scripts/blender/render-clouds.py`  |
+| Głos Szaro i diabła            | ElevenLabs (Eleven v3)                   | nagrania wszystkich kwestii z tekstu dialogów (`pnpm voice:build`), z filtrem ffmpeg łagodzącym głoski wybuchowe |
+| Muzyka i efekty dźwiękowe      | ElevenLabs (Eleven Music, Sound Effects) | trzy utwory w stylu ludowym (mapa, rozprawa, zakończenie) i efekty: pieczęć, klik, przelot, odpowiedzi, pergamin |
+| Kontrola nagrań                | ElevenLabs Scribe                        | transkrypcja nagrań, żeby wyłapać zająknięcia i błędną wymowę                                                    |
+| Pomysły, dialogi i ciekawostki | Claude                                   | pomoc w pisaniu dialogów i wyszukiwaniu źródeł; fakty sprawdzam u źródła, zanim trafią do gry                    |
 
 ## Weryfikacja faktów
 
