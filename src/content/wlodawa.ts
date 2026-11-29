@@ -243,7 +243,7 @@ export const TEMPLE_ROUNDS = z
           id: 'temple-1-iconostasis',
           speaker: 'koziol',
           gesture: 'talk',
-          text: 'W ikonostasie cerkwi ikony wiszą rzędami. Na dole są między innymi Chrystus Pantokrator i Matka Boża, wyżej rząd świąt.',
+          text: 'W ikonostasie cerkwi ikony wiszą rzędami. Na dole są między innymi Chrystus Pantokrator i Matka Boża, a wyżej rząd ikon najważniejszych świąt.',
           sources: [CERKIEW],
         },
         {
