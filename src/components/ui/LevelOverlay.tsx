@@ -11,7 +11,7 @@ import { PLACES } from '@/content/places'
 import type { PlaceId } from '@/content/places'
 import { LEVELS } from '@/levels/registry'
 import type { LevelDefinition } from '@/levels/level-game'
-import { placeAccess, stampedPlaces } from '@/lib/journey'
+import { FINAL_PLACE, placeAccess, stampedPlaces } from '@/lib/journey'
 import { useGameStore } from '@/store/game-store'
 import { useJourneyStore } from '@/store/journey-store'
 
@@ -65,6 +65,7 @@ function Visit({ placeId }: { placeId: PlaceId }) {
   const finish = useJourneyStore((state) => state.finish)
   const leave = useJourneyStore((state) => state.leave)
   const showPassport = useJourneyStore((state) => state.showPassport)
+  const showEnding = useJourneyStore((state) => state.showEnding)
   const stamps = useGameStore((state) => state.stamps)
   const earnStamp = useGameStore((state) => state.earnStamp)
   const access = useMemo(() => placeAccess(placeId, stampedPlaces(stamps)), [placeId, stamps])
@@ -83,10 +84,11 @@ function Visit({ placeId }: { placeId: PlaceId }) {
         <NarratorConversation
           key="outro"
           lines={level.outro}
-          doneLabel="Otwórz paszport"
+          doneLabel={placeId === FINAL_PLACE ? 'Zakończ wyprawę' : 'Otwórz paszport'}
           onDone={() => {
             leave()
-            showPassport(true)
+            if (placeId === FINAL_PLACE) showEnding(true)
+            else showPassport(true)
           }}
         />
       </>
