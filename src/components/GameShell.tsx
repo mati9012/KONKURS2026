@@ -5,6 +5,7 @@ import { useEffect } from 'react'
 import { SceneErrorBoundary } from '@/components/scene/SceneErrorBoundary'
 import { HowToPlay } from '@/components/ui/HowToPlay'
 import { Hud } from '@/components/ui/Hud'
+import { JourneyEnding } from '@/components/ui/JourneyEnding'
 import { LevelOverlay } from '@/components/ui/LevelOverlay'
 import { LoadingScreen } from '@/components/ui/LoadingScreen'
 import { NarratorDialog } from '@/components/ui/NarratorDialog'
@@ -34,6 +35,7 @@ export function GameShell() {
       <Passport />
       <HowToPlay />
       <Settings />
+      <JourneyEnding />
       <NarratorDialog />
       <LoadingScreen />
     </main>

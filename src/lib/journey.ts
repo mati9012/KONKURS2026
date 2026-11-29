@@ -2,6 +2,7 @@ import { PLACE_IDS } from '@/content/places'
 import type { PlaceId } from '@/content/places'
 
 export const FIRST_PLACE: PlaceId = 'zamosc'
+export const FINAL_PLACE: PlaceId = 'lublin'
 export const LATE_PLACES: readonly PlaceId[] = ['chelm', 'lublin']
 export const LATE_PLACES_STAMPS = PLACE_IDS.length - LATE_PLACES.length
 
