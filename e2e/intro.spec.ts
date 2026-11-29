@@ -33,10 +33,12 @@ test(
     await expect(dialog).toBeHidden()
 
     await page.reload()
+    await page.getByRole('button', { name: 'Zagraj' }).click({ timeout: 90_000 })
     await expect(page.getByRole('status', { name: 'Ładowanie gry' })).toBeHidden({
       timeout: 90_000,
     })
     await page.waitForTimeout(3_000)
     await expect(dialog).toBeHidden()
+    await expect(guide).toBeHidden()
   },
 )

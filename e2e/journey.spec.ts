@@ -22,6 +22,7 @@ async function openMapWith(page: Page, places: readonly string[]) {
     localStorage.setItem('czarcia-lapa-paszport', JSON.stringify({ state, version: 1 }))
   }, places)
   await page.goto('/')
+  await page.getByRole('button', { name: 'Zagraj' }).click({ timeout: 90_000 })
   await expect(page.getByRole('status', { name: 'Ładowanie gry' })).toBeHidden({
     timeout: 90_000,
   })

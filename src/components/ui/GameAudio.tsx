@@ -12,7 +12,7 @@ type Track = 'map' | 'trial' | 'ending'
 const FADE_MS = 900
 
 function useMusic() {
-  const unlocked = useGameStore((state) => state.started || state.introSeen)
+  const unlocked = useGameStore((state) => state.started)
   const volume = useGameStore((state) => state.settings.musicVolume)
   const track = useJourneyStore((state): Track => {
     if (state.endingOpen) return 'ending'

@@ -35,6 +35,7 @@ test(
     }, EARLIER_PLACES)
 
     await page.goto('/')
+    await page.getByRole('button', { name: 'Zagraj' }).click({ timeout: 90_000 })
     const narrator = page.getByRole('dialog', { name: 'Szaro mówi' })
     await expect(narrator.getByText('Muzeum Narodowym')).toBeAttached({ timeout: 90_000 })
     await narrator.getByRole('button', { name: 'Pomiń' }).click()

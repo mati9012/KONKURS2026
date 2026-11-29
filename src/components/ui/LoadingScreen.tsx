@@ -101,12 +101,11 @@ function Parchment({ progress, onStart }: ParchmentProps) {
 export function LoadingScreen() {
   const { progress, ready } = useSceneReady()
   const reduceMotion = useReducedMotion() ?? false
-  const introSeen = useGameStore((state) => state.introSeen)
   const started = useGameStore((state) => state.started)
   const start = useGameStore((state) => state.start)
   const showHelp = useJourneyStore((state) => state.showHelp)
   const [opened, setOpened] = useState(false)
-  const open = ready && (introSeen || started)
+  const open = ready && started
 
   useEffect(() => {
     if (!open) return
@@ -140,7 +139,7 @@ export function LoadingScreen() {
                   ? () => {
                       unlockAudio()
                       start()
-                      showHelp(true)
+                      if (!useGameStore.getState().introSeen) showHelp(true)
                     }
                   : undefined
               }
