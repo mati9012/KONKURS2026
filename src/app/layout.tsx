@@ -16,7 +16,7 @@ const alegreya = Alegreya({
 export const metadata: Metadata = {
   title: 'Czarcia Łapa: Wyprawa przez Lubelskie',
   description:
-    'Gra przygodowa 3D po województwie lubelskim. Odzyskaj siedem skarbów regionu i stań przed Trybunałem.',
+    'Gra przygodowa 3D po województwie lubelskim. Odzyskaj skarby regionu i stań przed Trybunałem.',
 }
 
 export const viewport: Viewport = {

@@ -48,7 +48,7 @@ export const INTRO_DIALOGUE = z.array(dialogueLineSchema).parse([
     id: 'intro-theft',
     speaker: 'koziol',
     gesture: 'talk',
-    text: 'Teraz diabeł wrócił. Porwał duszę naszego regionu i ukrył siedem skarbów w różnych zakątkach województwa.',
+    text: 'Teraz diabeł wrócił. Porwał duszę naszego regionu i poukrywał jego skarby po wszystkich zakątkach województwa.',
   },
   {
     id: 'intro-quest',
