@@ -33,6 +33,7 @@ const SPOKEN: Record<string, string> = {
   'cis Henrykowski': 'Cis Henrykowski',
   'około 1300 lat': 'około tysiąca trzystu lat',
   sitarstwa: 'śitarstwa',
+  'Sita są?': 'Śita są?',
   sit: 'Sit',
 }
 
