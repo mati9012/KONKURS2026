@@ -15,6 +15,7 @@ import { TrackSign } from '@/levels/roztocze/art/TrackSign'
 import type { SignKind } from '@/levels/roztocze/art/TrackSign'
 import { placeSpots } from '@/levels/roztocze/scene-layout'
 import type { SceneLayout, Spot } from '@/levels/roztocze/scene-layout'
+import { playSound } from '@/lib/audio/sounds'
 
 const REVEAL_MS = 1800
 const TRACK_TOTAL = TRACKS.length
@@ -129,6 +130,7 @@ export function TracksStage({ layout, playing, onFound }: TracksStageProps) {
   function answer(animal: AnimalId) {
     if (!chosen || busy) return
     if (animal !== chosen.kind) {
+      playSound('wrong')
       setHint(TRACK_HINTS.wrong)
       return
     }

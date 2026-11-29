@@ -9,6 +9,7 @@ import { BilgorajIcon } from '@/levels/bilgoraj/art/BilgorajIcon'
 import { Loom } from '@/levels/bilgoraj/art/Loom'
 import { WorkshopBackdrop } from '@/levels/bilgoraj/art/WorkshopBackdrop'
 import type { RoomLayout } from '@/levels/bilgoraj/room-layout'
+import { playSound } from '@/lib/audio/sounds'
 
 type Side = 'L' | 'R'
 
@@ -82,6 +83,7 @@ export function WeaveStage({ layout, playing, onRound }: WeaveStageProps) {
     if (side !== current.pattern[position]) {
       if (round >= DEVIL_ROUND) {
         setStep(Math.max(0, position - 1))
+        playSound('wrong')
         setHint(WEAVE_HINTS.wrong)
       } else {
         setHint(WEAVE_HINTS.miss)

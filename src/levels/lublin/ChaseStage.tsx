@@ -11,6 +11,7 @@ import { oldTownGeometry, stopX } from '@/levels/lublin/old-town'
 import type { SceneLayout } from '@/levels/lublin/scene-layout'
 import { DevilSprite } from '@/levels/zwierzyniec/art/DevilSprite'
 import { GoatSprite } from '@/levels/zwierzyniec/art/GoatSprite'
+import { playSound } from '@/lib/audio/sounds'
 
 const SHAKE_MS = 450
 const FINISH_MS = 3000
@@ -65,10 +66,12 @@ export function ChaseStage({ layout, round, playing, onRound }: ChaseStageProps)
     if (!playing || !next) return
     if (stop !== next.id) {
       setShaking(stop)
+      playSound('wrong')
       setMessage(CHASE_HINTS.wrong)
       return
     }
     setReached(reached + 1)
+    playSound('correct')
     setMessage(next.fact)
   }
 

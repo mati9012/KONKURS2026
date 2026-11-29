@@ -11,9 +11,12 @@ import { PLACES } from '@/content/places'
 import type { PlaceId } from '@/content/places'
 import { LEVELS } from '@/levels/registry'
 import type { LevelDefinition } from '@/levels/level-game'
+import { playSound } from '@/lib/audio/sounds'
 import { FINAL_PLACE, placeAccess, stampedPlaces } from '@/lib/journey'
 import { useGameStore } from '@/store/game-store'
 import { useJourneyStore } from '@/store/journey-store'
+
+const STAMP_SOUND_DELAY_MS = 450
 
 function placeName(placeId: PlaceId) {
   return PLACES.find((place) => place.id === placeId)?.name ?? placeId
@@ -44,6 +47,11 @@ function PlayBoard({ level, onComplete }: { level: LevelDefinition; onComplete: 
 }
 
 function StampReveal({ placeId }: { placeId: PlaceId }) {
+  useEffect(() => {
+    const timer = setTimeout(() => playSound('stamp'), STAMP_SOUND_DELAY_MS)
+    return () => clearTimeout(timer)
+  }, [])
+
   return (
     <motion.div
       className="pointer-events-none absolute inset-x-0 top-[12%] flex justify-center"

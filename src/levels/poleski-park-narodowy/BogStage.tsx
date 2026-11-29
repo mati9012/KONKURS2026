@@ -12,6 +12,7 @@ import { PlantArt } from '@/levels/poleski-park-narodowy/art/PlantArt'
 import type { PlantKind } from '@/levels/poleski-park-narodowy/art/PlantArt'
 import { PoleskiIcon } from '@/levels/poleski-park-narodowy/art/PoleskiIcon'
 import type { SceneLayout } from '@/levels/poleski-park-narodowy/scene-layout'
+import { playSound } from '@/lib/audio/sounds'
 
 const REVEAL_MS = 1300
 const SHAKE_MS = 450
@@ -88,6 +89,7 @@ export function BogStage({ layout, playing, onFound }: BogStageProps) {
     if (kind !== 'sedge' && found.includes(kind)) return
     if (kind !== target) {
       setShaking(index)
+      playSound('wrong')
       setHint(BOG_HINTS.wrong)
       return
     }

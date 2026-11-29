@@ -15,6 +15,7 @@ import { GoodIcon } from '@/levels/wlodawa/art/GoodIcon'
 import { MarketBackdrop, marketStall } from '@/levels/wlodawa/art/MarketBackdrop'
 import type { SceneLayout } from '@/levels/wlodawa/scene-layout'
 import { shuffled } from '@/lib/shuffle'
+import { playSound } from '@/lib/audio/sounds'
 
 const SHAKE_MS = 450
 const THANKS_MS = 1100
@@ -79,6 +80,7 @@ export function MarketStage({ layout, round, playing, onRound }: MarketStageProp
     if (card !== order.good) {
       setShaking(card)
       setMood('puzzled')
+      playSound('wrong')
       setHint(MARKET_HINTS.wrong)
       return
     }

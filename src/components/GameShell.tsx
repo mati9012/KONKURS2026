@@ -3,6 +3,7 @@
 import dynamic from 'next/dynamic'
 import { useEffect } from 'react'
 import { SceneErrorBoundary } from '@/components/scene/SceneErrorBoundary'
+import { GameAudio } from '@/components/ui/GameAudio'
 import { HowToPlay } from '@/components/ui/HowToPlay'
 import { Hud } from '@/components/ui/Hud'
 import { JourneyEnding } from '@/components/ui/JourneyEnding'
@@ -38,6 +39,7 @@ export function GameShell() {
       <JourneyEnding />
       <NarratorDialog />
       <LoadingScreen />
+      <GameAudio />
     </main>
   )
 }

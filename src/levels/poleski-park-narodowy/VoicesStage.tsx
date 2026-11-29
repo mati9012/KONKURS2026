@@ -16,6 +16,7 @@ import { PoleskiIcon } from '@/levels/poleski-park-narodowy/art/PoleskiIcon'
 import type { SceneLayout } from '@/levels/poleski-park-narodowy/scene-layout'
 import { voicePerch } from '@/levels/poleski-park-narodowy/voice-perches'
 import { useGameStore } from '@/store/game-store'
+import { playSound } from '@/lib/audio/sounds'
 
 const REVEAL_MS = 1400
 
@@ -58,6 +59,7 @@ export function VoicesStage({ layout, playing, finale, onFound }: VoicesStagePro
     if (!listening) return
     if (bird !== voice.bird) {
       setWrong(bird)
+      playSound('wrong')
       setHint(VOICE_HINTS.wrong)
       return
     }

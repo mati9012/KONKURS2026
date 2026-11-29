@@ -12,8 +12,14 @@ const QUALITY_OPTIONS: { value: Quality; label: string }[] = [
   { value: 'low', label: 'Niska' },
 ]
 
+const VOLUME_CHANNELS = [
+  { id: 'musicVolume', label: 'Muzyka' },
+  { id: 'sfxVolume', label: 'Głosy i efekty' },
+] as const
+
 function SettingsCard({ onClose }: { onClose: () => void }) {
   const volume = useGameStore((state) => state.settings.sfxVolume)
+  const musicVolume = useGameStore((state) => state.settings.musicVolume)
   const quality = useGameStore((state) => state.settings.quality)
   const setVolume = useGameStore((state) => state.setVolume)
   const setQuality = useGameStore((state) => state.setQuality)
@@ -66,20 +72,25 @@ function SettingsCard({ onClose }: { onClose: () => void }) {
           </button>
         </header>
 
-        <label className="mt-5 block">
-          <span className="font-display text-lg font-bold text-[#4a2f1a]">
-            Głośność: {Math.round(volume * 100)}%
-          </span>
-          <input
-            type="range"
-            min={0}
-            max={1}
-            step={0.05}
-            value={volume}
-            onChange={(event) => setVolume('sfxVolume', Number(event.target.value))}
-            className="mt-2 w-full accent-[#8e1f1f]"
-          />
-        </label>
+        {VOLUME_CHANNELS.map((channel) => {
+          const value = channel.id === 'musicVolume' ? musicVolume : volume
+          return (
+            <label key={channel.id} className="mt-5 block">
+              <span className="font-display text-lg font-bold text-[#4a2f1a]">
+                {channel.label}: {Math.round(value * 100)}%
+              </span>
+              <input
+                type="range"
+                min={0}
+                max={1}
+                step={0.05}
+                value={value}
+                onChange={(event) => setVolume(channel.id, Number(event.target.value))}
+                className="mt-2 w-full accent-[#8e1f1f]"
+              />
+            </label>
+          )
+        })}
 
         <fieldset className="mt-5">
           <legend className="font-display text-lg font-bold text-[#4a2f1a]">Jakość grafiki</legend>

@@ -17,6 +17,7 @@ import type { SceneLayout } from '@/levels/lublin/scene-layout'
 import { DevilSprite } from '@/levels/zwierzyniec/art/DevilSprite'
 import { GoatSprite } from '@/levels/zwierzyniec/art/GoatSprite'
 import { shuffled } from '@/lib/shuffle'
+import { playSound } from '@/lib/audio/sounds'
 
 const SHAKE_MS = 450
 const PAW_MS = 1500
@@ -111,10 +112,12 @@ export function TrialStage({ layout, round, playing, onRound }: TrialStageProps)
     if (!playing || !charge || target !== TABLE) return
     if (card !== charge.id) {
       setShaking(card)
+      playSound('wrong')
       setMessage(TRIAL_HINTS.wrong)
       return
     }
     setRefuted([...refuted, charge.id])
+    playSound('correct')
     setMessage(charge.fact)
   }
 

@@ -10,6 +10,7 @@ import { HillScene, hillGeometry } from '@/levels/chelm/art/HillScene'
 import type { SceneLayout } from '@/levels/chelm/scene-layout'
 import { GoatSprite } from '@/levels/zwierzyniec/art/GoatSprite'
 import { shuffled } from '@/lib/shuffle'
+import { playSound } from '@/lib/audio/sounds'
 
 const SHAKE_MS = 450
 const FINISH_MS = 3200
@@ -59,10 +60,12 @@ export function HillStage({ layout, round, playing, onRound }: HillStageProps) {
     if (!playing || !next || placed.includes(page)) return
     if (page !== next.id) {
       setShaking(page)
+      playSound('wrong')
       setMessage(HILL_HINTS.wrong)
       return
     }
     setPlaced([...placed, page])
+    playSound('correct')
     setMessage(next.fact)
   }
 
