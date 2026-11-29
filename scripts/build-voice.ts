@@ -35,6 +35,8 @@ const SPOKEN: Record<string, string> = {
   sitarstwa: 'śitarstwa',
   'Sita są?': 'Śita są?',
   sit: 'Sit',
+  '5 tysięcy oficerów oraz 97 tysięcy':
+    'pięć tysięcy oficerów oraz dziewięćdziesiąt siedem tysięcy',
   'Po 1779 roku': 'Po roku tysiąc siedemset siedemdziesiątym dziewiątym',
   'odcinku 363 kilometrów': 'odcinku trzystu sześćdziesięciu trzech kilometrów',
 }
