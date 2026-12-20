@@ -4,11 +4,21 @@ Interaktywna gra przygodowa 3D w przeglądarce. Województwo lubelskie unosi si�
 
 **Zagraj:** https://czarcia-lapa.vercel.app
 
+**Film z prezentacją:** LINK_DO_FILMU_NA_YOUTUBE
+
+**Opis działania (1 strona A4):** [docs/opis-dzialania.pdf](docs/opis-dzialania.pdf)
+
 Gra działa na komputerze i na telefonie, bez instalacji, kont i kluczy API.
+
+![Mapa wyspy](docs/screenshots/01-mapa.jpg)
 
 ## Fabuła
 
 W 1637 roku w lubelskim Trybunale Koronnym diabły miały wydać sprawiedliwszy wyrok niż ludzcy sędziowie i zostawić na stole ślad łapy. W grze diabeł wraca, porywa duszę regionu i ukrywa jej skarby w różnych zakątkach województwa. Przewodnikiem gracza jest Szaro, kozioł z herbu Lublina. Za każde odwiedzone miejsce gracz dostaje pieczęć do Paszportu Lubelskiego, a na końcu staje z diabłem do rozprawy przed Trybunałem.
+
+## Moje miejsce
+
+Mieszkam koło Kocka, dlatego Kock dostał w grze rozbudowany poziom: fasadę pałacu Anny Jabłonowskiej, izbę pamięci o bitwie pod Kockiem z 1939 roku i jazdę konną z meldunkiem do szwadronu. Szaro wita gracza w Kocku słowami, że to rodzinne strony autora gry.
 
 ## Jak grać
 
@@ -18,6 +28,18 @@ W 1637 roku w lubelskim Trybunale Koronnym diabły miały wydać sprawiedliwszy 
 4. W Lublinie czeka finałowa rozprawa z diabłem i zakończenie wyprawy.
 
 Każde miejsce ma od dwóch do trzech etapów z różnymi mechanikami: przeciąganie elementów, szukanie latarką, gry zręcznościowe, zagadki i quizy. Steruje się myszką albo dotykiem, a w grach zręcznościowych także spacją i strzałkami. Postęp zapisuje się w przeglądarce, więc można przerwać grę i wrócić później. Przycisk „Jak grać?” w górnym pasku przypomina zasady, a „⚙” otwiera ustawienia głośności muzyki i efektów, jakości grafiki oraz pozwala zacząć od nowa.
+
+## Zrzuty ekranu
+
+| Rozmowa z Szaro w Kocku                                     | Zamość: budowa miasta idealnego                     |
+| ----------------------------------------------------------- | --------------------------------------------------- |
+| ![Szaro w Kocku](docs/screenshots/02-szaro-w-kocku.jpg)     | ![Zamość](docs/screenshots/03-zamosc.jpg)           |
+| **Kazimierz Dolny: załadunek zboża**                        | **Poleski Park Narodowy: żółwie błotne**            |
+| ![Kazimierz Dolny](docs/screenshots/04-kazimierz-dolny.jpg) | ![Poleski PN](docs/screenshots/05-poleski-park.jpg) |
+| **Biłgoraj: krojs sitarski**                                | **Lublin: pościg za diabłem**                       |
+| ![Biłgoraj](docs/screenshots/06-bilgoraj.jpg)               | ![Lublin](docs/screenshots/07-lublin-poscig.jpg)    |
+| **Paszport Lubelski**                                       | **Koniec wyprawy**                                  |
+| ![Paszport](docs/screenshots/08-paszport.jpg)               | ![Zakończenie](docs/screenshots/09-zakonczenie.jpg) |
 
 ## Uruchomienie
 
@@ -91,6 +113,19 @@ Rzeźba terenu, lasy i jeziora są przybliżone ręcznie na podstawie głównych
 ## Weryfikacja faktów
 
 Każda ciekawostka i każde pytanie w grze ma co najmniej jedno źródło z adresem URL i datą dostępu (pole `sources` w plikach `src/content/*.ts`). Wymusza to schemat Zod w `src/content/schema.ts`, więc ciekawostka bez źródła nie przejdzie builda. Źródła mają też te kwestie dialogów, w których Szaro podaje fakty.
+
+## Licencje i zasoby
+
+| Zasób                                                                                                                   | Pochodzenie                                                 | Licencja                  |
+| ----------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- | ------------------------- |
+| Kod gry, skrypty, ilustracje w SVG                                                                                      | napisane na potrzeby gry                                    | własne                    |
+| Biblioteki (React, Next.js, three.js, React Three Fiber, drei, Zustand, Motion, Zod, Howler.js, d3-geo, postprocessing) | npm, lista w `package.json`                                 | MIT, ISC, Zlib            |
+| Czcionki Alegreya i Nunito                                                                                              | Google Fonts                                                | SIL Open Font License 1.1 |
+| Modele 3D zabytków, postaci, drzew i zwierząt                                                                           | wygenerowane przeze mnie w Tripo z moich opisów             | na warunkach Tripo        |
+| Głosy Szaro i diabła, muzyka, efekty dźwiękowe                                                                          | wygenerowane przeze mnie w ElevenLabs na płatnym planie     | na warunkach ElevenLabs   |
+| Granica województwa i rzeki                                                                                             | GUGiK (PRG) i OpenStreetMap, szczegóły w sekcji „Dane mapy” | dane PRG, ODbL            |
+
+W grze nie ma cudzych zdjęć, grafik ani nagrań pobranych z internetu.
 
 ## Źródła faktów
 
