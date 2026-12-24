@@ -4,7 +4,7 @@ Interaktywna gra przygodowa 3D w przeglądarce. Województwo lubelskie unosi si�
 
 **Zagraj:** https://czarcia-lapa.vercel.app
 
-**Film z prezentacją:** LINK_DO_FILMU_NA_YOUTUBE
+**Film z prezentacją:** https://youtu.be/QoJ47TVxAr8
 
 **Opis działania (1 strona A4):** [docs/opis-dzialania.pdf](docs/opis-dzialania.pdf)
 
