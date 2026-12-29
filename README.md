@@ -116,14 +116,14 @@ Każda ciekawostka i każde pytanie w grze ma co najmniej jedno źródło z adre
 
 ## Licencje i zasoby
 
-| Zasób                                                                                                                   | Pochodzenie                                                       | Licencja                  |
-| ----------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- | ------------------------- |
-| Kod gry, skrypty, ilustracje w SVG                                                                                      | napisane na potrzeby gry                                          | własne                    |
-| Biblioteki (React, Next.js, three.js, React Three Fiber, drei, Zustand, Motion, Zod, Howler.js, d3-geo, postprocessing) | npm, lista w `package.json`                                       | MIT, ISC, Zlib            |
-| Czcionki Alegreya i Nunito                                                                                              | Google Fonts                                                      | SIL Open Font License 1.1 |
-| Modele 3D zabytków, postaci, drzew i zwierząt                                                                           | wygenerowane przeze mnie w Tripo z moich opisów na płatnym planie | na warunkach Tripo        |
-| Głosy Szaro i diabła, muzyka, efekty dźwiękowe                                                                          | wygenerowane przeze mnie w ElevenLabs na płatnym planie           | na warunkach ElevenLabs   |
-| Granica województwa i rzeki                                                                                             | GUGiK (PRG) i OpenStreetMap, szczegóły w sekcji „Dane mapy”       | dane PRG, ODbL            |
+| Zasób                                                                                                                   | Pochodzenie                                                       | Licencja                                       |
+| ----------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- | ---------------------------------------------- |
+| Kod gry, skrypty, ilustracje w SVG                                                                                      | napisane na potrzeby gry                                          | własne, [wszystkie prawa zastrzeżone](LICENSE) |
+| Biblioteki (React, Next.js, three.js, React Three Fiber, drei, Zustand, Motion, Zod, Howler.js, d3-geo, postprocessing) | npm, lista w `package.json`                                       | MIT, ISC, Zlib                                 |
+| Czcionki Alegreya i Nunito                                                                                              | Google Fonts                                                      | SIL Open Font License 1.1                      |
+| Modele 3D zabytków, postaci, drzew i zwierząt                                                                           | wygenerowane przeze mnie w Tripo z moich opisów na płatnym planie | na warunkach Tripo                             |
+| Głosy Szaro i diabła, muzyka, efekty dźwiękowe                                                                          | wygenerowane przeze mnie w ElevenLabs na płatnym planie           | na warunkach ElevenLabs                        |
+| Granica województwa i rzeki                                                                                             | GUGiK (PRG) i OpenStreetMap, szczegóły w sekcji „Dane mapy”       | dane PRG, ODbL                                 |
 
 W grze nie ma cudzych zdjęć, grafik ani nagrań pobranych z internetu.
 
